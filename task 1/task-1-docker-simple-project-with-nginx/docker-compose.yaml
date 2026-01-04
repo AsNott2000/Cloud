@@ -1,0 +1,8 @@
+version: '3.8'  # Docker Compose sürümü (Standart)
+
+services:       # Hizmetler listesi başlıyor
+  my-website:    # Servisimizin adı (Bunu biz uydurduk)
+    build: .    # DİKKAT: "Bana hazır imaj getirme, şu an bulunduğum yerdeki Dockerfile'ı kullanarak İNŞA ET" diyoruz.
+    ports:
+      - "8080:80"  # Sol: Bilgisayarın, Sağ: Konteyner (Port Mapping)
+    container_name: my-container # Konteynerin adı bu olsun

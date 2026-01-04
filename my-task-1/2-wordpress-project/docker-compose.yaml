@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mysql:5.7
+    container_name: veritabanim
+    volumes:
+      - db_data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_SIFRE}  # <-- Değişken buradan okuyacak
+      MYSQL_DATABASE: ${DB_ADI}
+      MYSQL_USER: ${DB_KULLANICI}
+      MYSQL_PASSWORD: ${DB_SIFRE}
+
+  wordpress:
+    image: wordpress:latest
+    container_name: blog-sitem
+    ports:
+      - "8000:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${DB_KULLANICI}      # <-- Aynı değişken
+      WORDPRESS_DB_PASSWORD: ${DB_SIFRE}      # <-- Aynı değişken
+      WORDPRESS_DB_NAME: ${DB_ADI}
+    depends_on:
+      - db
+    volumes:
+      - wp_data:/var/www/html
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'    # En fazla yarım çekirdek kullanabilsin
+          memory: 256M    # En fazla 256 MB RAM kullanabilsin
+
+  adminer:
+    image: adminer
+    container_name: db-yoneticisi
+    ports:
+      - "8081:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on:
+      - db
+
+volumes:
+  db_data:
+  wp_data:

@@ -1,0 +1,6 @@
+services:
+  python-api:           # Servisimizin adı
+    build: .            # DİKKAT: "Hazır imaj kullanma, yanımdaki Dockerfile'ı oku ve inşa et" diyoruz.
+    container_name: python-api-container  # Oluşturulacak konteynerin adı
+    ports:
+      - "5000:5000"     # Sol: Bilgisayarın Portu, Sağ: Flask'ın Portu
